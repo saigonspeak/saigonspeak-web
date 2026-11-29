@@ -30,6 +30,7 @@ h2{font-weight:800;color:var(--green);font-size:24px;margin:0 0 8px;line-height:
 .cta{display:block;text-align:center;font-weight:800;font-size:17px;padding:14px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;margin-top:12px}
 .cta:hover{background:var(--green-2)}
 .cta.y{background:var(--yellow);color:var(--ink)}
+.welcome{background:#fff6e2;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 0}
 .soon{background:#eef6f3;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
 .skip{display:block;text-align:center;margin:10px 0 0;color:var(--muted);font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 30px}
@@ -58,23 +59,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     </ol>
   </div>
 
-  <section class="offer">
-    <span class="badge">WHILE YOU WAIT</span>
-    <h2>Order food like a Saigon local – tonight</h2>
-    <p>The free guide gets people smiling. <b>Eat &amp; Shop like a Saigon Local</b> gets you through real life: street food stalls, coffee shops, supermarkets and markets.</p>
-    <ul>
-      <li>~40 phrases you'll actually use – and what the seller will say back</li>
-      <li>Listening practice for prices ("ba chục", "trăm hai"…) so you understand the first time</li>
-      <li>3 real conversations, each at slow, normal and real speed</li>
-      <li>Pocket card + phone wallpaper: "20 Saigon dishes to try", voiced by a native speaker</li>
-      <li>Tone tips for the words foreigners get wrong (phở, gà…)</li>
-    </ul>
+  <section class="offer" id="offer">
+    <span class="badge" id="o-badge">WHILE YOU WAIT</span>
+    <h2 id="o-title"></h2>
+    <p id="o-intro"></p>
+    <ul id="o-points"></ul>
     <div id="offer-buy" style="display:none">
-      <div class="price" id="offer-price">$9</div>
-      <a class="cta y" id="offer-link" href="#">Get Eat &amp; Shop now</a>
-      <p class="skip">30-day money-back guarantee. Instant download.</p>
+      <p class="welcome">🎁 <b>Welcome gift:</b> <span id="o-wprice"></span> instead of <s id="o-price"></s> with code <b id="o-code"></b> – valid for 72 hours after you sign up.</p>
+      <a class="cta y" id="offer-link" href="#">Get it now</a>
+      <p class="skip" id="o-bundle" style="display:none"></p>
+      <p class="skip" id="o-policy"></p>
     </div>
-    <div id="offer-soon" class="soon">🛒 <b>Launching soon.</b> You're on our list, so you'll be the first to hear – with a launch price for early readers.</div>
+    <div id="offer-soon" class="soon">🛒 <b>Launching soon.</b> You're on our list, so you'll be the first to hear – with a welcome price for early readers.</div>
   </section>
 
   <section id="community">
@@ -95,11 +91,22 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
   var S=window.SS||{}, R=window.SS_REASON||{};
   var r=new URLSearchParams(location.search).get('r');
   if(r&&R[r]){var el=document.getElementById('reason');el.textContent=R[r];el.style.display='block';}
-  if(S.offerUrl){
-    document.getElementById('offer-buy').style.display='block';
-    document.getElementById('offer-soon').style.display='none';
-    document.getElementById('offer-link').href=S.offerUrl;
-    if(S.offerPrice)document.getElementById('offer-price').textContent=S.offerPrice;
+  var key=(S.offerByReason||{})[r]||'eat', O=(S.offers||{})[key];
+  if(O){
+    document.getElementById('o-badge').textContent=O.badge;
+    document.getElementById('o-title').textContent=O.title;
+    document.getElementById('o-intro').innerHTML=O.intro;
+    var ul=document.getElementById('o-points');O.points.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li);});
+    if(O.url){
+      document.getElementById('offer-buy').style.display='block';
+      document.getElementById('offer-soon').style.display='none';
+      var a=document.getElementById('offer-link');a.href=O.url;a.textContent=O.button+' – '+O.welcomePrice;
+      document.getElementById('o-wprice').textContent=O.welcomePrice;
+      document.getElementById('o-price').textContent=O.price;
+      document.getElementById('o-code').textContent=O.code;
+      document.getElementById('o-policy').textContent=S.policy||'';
+      if(S.bundle&&S.bundle.url){var b=document.getElementById('o-bundle');b.innerHTML='<a href="'+S.bundle.url+'">'+S.bundle.text+'</a>';b.style.display='block';}
+    }
   }
   if(S.whatsappUrl){var w=document.getElementById('wa-card');w.href=S.whatsappUrl;w.target='_blank';w.style.display='block';}
   var y=document.getElementById('yt-card');y.href=S.shorts||'https://www.youtube.com/@saigonspeak';y.target='_blank';

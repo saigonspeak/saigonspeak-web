@@ -51,7 +51,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 
   <h2>Your next step</h2>
   <div class="next">
-    <a class="hl" id="offer" href="#"><b>🍜 Eat &amp; Shop like a Saigon Local <span class="tag" id="offer-tag">COMING SOON</span></b>~40 phrases for street food, coffee, supermarkets and markets – plus what the seller says back.</a>
+    <a class="hl" id="offer-eat" href="#"><b>🍜 Eat &amp; Shop like a Saigon Local <span class="tag" id="tag-eat">COMING SOON</span></b>~40 phrases for street food, coffee, supermarkets and markets – plus what the seller says back.</a>
+    <a class="hl" id="offer-home" href="#"><b>🏠 Vietnamese at Home – 50 Everyday Phrases <span class="tag" id="tag-home">COMING SOON</span></b>Family phrases for meals, greetings and talking with your Vietnamese family.</a>
     <a id="wa" href="#" style="display:none"><b>💬 Join our WhatsApp channel</b>A Saigon phrase in your chat, 3 times a week. Free.</a>
     <a id="yt" href="#"><b>▶ Watch Mark in Saigon</b>See these phrases in real family moments.</a>
   </div>
@@ -64,9 +65,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 (function(){
   var S=window.SS||{};
   if(S.pdfUrl)document.getElementById('pdf').href=S.pdfUrl;
-  var o=document.getElementById('offer');
-  if(S.offerUrl){o.href=S.offerUrl;o.target='_blank';document.getElementById('offer-tag').textContent=(S.offerPrice||'')+' · NEW';}
-  else{o.removeAttribute('href');o.style.cursor='default';}
+  ['eat','home'].forEach(function(k){
+    var O=(S.offers||{})[k], a=document.getElementById('offer-'+k);
+    if(O&&O.url){a.href=O.url;a.target='_blank';document.getElementById('tag-'+k).textContent=O.price;}
+    else{a.removeAttribute('href');a.style.cursor='default';}
+  });
   if(S.whatsappUrl){var w=document.getElementById('wa');w.href=S.whatsappUrl;w.target='_blank';w.style.display='block';}
   var y=document.getElementById('yt');y.href=S.latestEpisode||S.youtube;y.target='_blank';
 })();
