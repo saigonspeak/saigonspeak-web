@@ -17,15 +17,15 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
 a{color:var(--green)}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(var(--green),var(--green-2));color:#fff;text-align:center;padding:40px 0 48px}
-header .logo{width:72px;height:72px;border-radius:50%;border:3px solid var(--yellow)}
-.kicker{color:var(--yellow);font-weight:800;letter-spacing:.08em;font-size:13px;margin:14px 0 6px}
+header{background:linear-gradient(var(--green),var(--green-2));color:#fff;text-align:center;padding:36px 0 44px}
+header .logo{width:64px;height:64px;border-radius:50%;border:3px solid var(--yellow)}
+.kicker{color:var(--yellow);font-weight:800;letter-spacing:.08em;font-size:13px;margin:12px 0 6px}
 h1{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0}
 h1 span{color:var(--yellow)}
-header p{opacity:.92;margin:12px auto 0;max-width:560px;font-size:17px}
-main .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:44px 0}
+header p{opacity:.92;margin:12px auto 0;max-width:580px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:40px 0}
 .cover{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-h2{font-family:Inter,sans-serif;font-weight:800;color:var(--green);font-size:26px;margin:0 0 8px}
+h2{font-family:Inter,sans-serif;font-weight:800;color:var(--green);font-size:26px;margin:0 0 10px}
 ul.inside{margin:0 0 20px;padding-left:20px}
 ul.inside li{margin:4px 0}
 form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -41,11 +41,22 @@ legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
 .hint{font-weight:400;color:var(--muted);font-size:13px}
 .error{display:none;color:var(--err);font-size:14px;margin:-4px 0 10px}
 .error.show{display:block}
-button{width:100%;font:inherit;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer}
-button:hover{background:var(--green-2)}
+button,.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
+button:hover,.cta:hover{background:var(--green-2)}
+button[disabled]{opacity:.7;cursor:wait}
 .disc{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
+section.band{padding:40px 0;border-top:1px solid var(--line)}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.pains div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pains b{display:block;margin-bottom:4px}
+.voice{background:#eef6f3;border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center}
+.voice .ic{font-size:34px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}
+.final{text-align:center}
+.final .cta{max-width:420px;margin:14px auto 0}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:760px){main .grid{grid-template-columns:1fr;gap:24px;padding:28px 0}}
+@media (max-width:760px){.grid{grid-template-columns:1fr;gap:24px;padding:20px 0}.grid>form{order:-1}.grid .cover{max-width:300px;margin:0 auto;display:block}}
 </style>
 </head>
 <body>
@@ -54,15 +65,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     <a href="/"><img class="logo" src="/assets/logo.jpg" alt="Saigon Speak logo"></a>
     <div class="kicker">SAIGON SPEAK · FREE GUIDE</div>
     <h1>10 Vietnamese Phrases <span>Saigon Locals Love</span></h1>
-    <p>A free printable PDF for anyone living in Vietnam or with a Vietnamese family.</p>
+    <p>Say these and watch Saigon locals smile. A free printable PDF for anyone living in Vietnam or with a Vietnamese family.</p>
   </div>
 </header>
 
 <main class="wrap">
   <div class="grid">
-    <img class="cover" src="/assets/free-guide-cover.jpg" alt="Cover of the free guide: 10 Vietnamese Phrases Saigon Locals Love">
     <div>
-      <h2>What's inside</h2>
+      <img class="cover" src="/assets/free-guide-cover.jpg" alt="Cover of the free guide: 10 Vietnamese Phrases Saigon Locals Love">
+      <h2 style="margin-top:22px">What's inside</h2>
       <ul class="inside">
         <li>10 real phrases Saigon families use every day</li>
         <li>What each one means and when to use it</li>
@@ -70,48 +81,88 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
         <li>Who's who: má, cô, dì, chú, con, dạ</li>
         <li>A quick practice page with answers</li>
       </ul>
-
-      <form id="ss-form" action="https://app.kit.com/forms/10245906/subscriptions" method="post" novalidate>
-        <label class="f" for="name">Your name <span class="req">*</span></label>
-        <input id="name" type="text" name="fields[first_name]" placeholder="Your name" autocomplete="name" required>
-        <div class="error" id="err-name">Please enter your name.</div>
-
-        <label class="f" for="email">Your email <span class="req">*</span></label>
-        <input id="email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
-        <div class="error" id="err-email">Please enter a valid email address.</div>
-
-        <fieldset>
-          <legend>Why are you learning Vietnamese? <span class="req">*</span> <span class="hint">(Choose 1 or more)</span></legend>
-          <label class="opt"><input type="checkbox" name="tags[]" value="26472850"><span>I'm married to / dating a Vietnamese person</span></label>
-          <label class="opt"><input type="checkbox" name="tags[]" value="26472851"><span>I have Vietnamese roots (my parents or grandparents are Vietnamese)</span></label>
-          <label class="opt"><input type="checkbox" name="tags[]" value="26472852"><span>I live or work in Vietnam</span></label>
-          <label class="opt"><input type="checkbox" name="tags[]" value="26472853"><span>I want to chat with locals or travel</span></label>
-          <label class="opt"><input type="checkbox" name="tags[]" value="26472854"><span>Other</span></label>
-        </fieldset>
-        <div class="error" id="err-why">Please choose at least one reason.</div>
-
-        <button type="submit">Send me the free guide</button>
-        <p class="disc">Check your inbox and tap the button in our email to get the PDF.<br>You'll also get occasional Vietnamese tips from Saigon Speak. Unsubscribe anytime.</p>
-      </form>
     </div>
+
+    <form id="ss-form" action="https://app.kit.com/forms/10245906/subscriptions" method="post" novalidate>
+      <h2>Get your free PDF</h2>
+      <label class="f" for="name">Your name <span class="req">*</span></label>
+      <input id="name" type="text" name="fields[first_name]" placeholder="Your name" autocomplete="name" required>
+      <div class="error" id="err-name">Please enter your name.</div>
+
+      <label class="f" for="email">Your email <span class="req">*</span></label>
+      <input id="email" type="email" name="email_address" placeholder="Your email address" autocomplete="email" required>
+      <div class="error" id="err-email">Please enter a valid email address.</div>
+
+      <fieldset>
+        <legend>Why are you learning Vietnamese? <span class="req">*</span> <span class="hint">(Choose 1 or more)</span></legend>
+        <label class="opt"><input type="checkbox" name="tags[]" value="26472850"><span>I'm married to / dating a Vietnamese person</span></label>
+        <label class="opt"><input type="checkbox" name="tags[]" value="26472851"><span>I have Vietnamese roots (my parents or grandparents are Vietnamese)</span></label>
+        <label class="opt"><input type="checkbox" name="tags[]" value="26472852"><span>I live or work in Vietnam</span></label>
+        <label class="opt"><input type="checkbox" name="tags[]" value="26472853"><span>I want to chat with locals or travel</span></label>
+        <label class="opt"><input type="checkbox" name="tags[]" value="26472854"><span>Other</span></label>
+      </fieldset>
+      <div class="error" id="err-why">Please choose at least one reason.</div>
+
+      <button type="submit" id="ss-btn">Send me the free guide</button>
+      <p class="disc">Check your inbox and tap the button in our email to get the PDF.<br>You'll also get occasional Vietnamese tips from Saigon Speak. Unsubscribe anytime.</p>
+    </form>
   </div>
+
+  <section class="band">
+    <h2>This guide is for you if…</h2>
+    <div class="pains">
+      <div><b>You live in Saigon</b>…but still point at the menu and smile.</div>
+      <div><b>You have Vietnamese in-laws</b>…and want to say more than "xin chào" at family dinners.</div>
+      <div><b>Your tones get you lost</b>…you say a word and people look confused.</div>
+      <div><b>Apps teach "textbook" Vietnamese</b>…but everyone around you speaks with a Southern accent.</div>
+    </div>
+    <a class="cta" href="#ss-form" style="max-width:420px;margin:22px auto 0">Yes, send me the 10 phrases</a>
+  </section>
+
+  <section class="band">
+    <div class="voice">
+      <div class="ic">🎙️</div>
+      <div><b>Real Saigon voice, not a robot.</b><br>Every phrase is checked and voiced by a native Saigon speaker, the same voice you hear in our story series <i>Mark in Saigon</i>.</div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. Enter your email and we send you the PDF. No payment, no card.</p></details>
+    <details><summary>I'm a total beginner. Is this for me?</summary><p>Yes. Each phrase has the meaning in English, when to use it and one more example.</p></details>
+    <details><summary>Northern or Southern Vietnamese?</summary><p>Southern (Saigon) Vietnamese, the way people in Ho Chi Minh City really speak. We note it when the North says it differently.</p></details>
+    <details><summary>Will you spam me?</summary><p>No. You'll get the guide and occasional short Vietnamese tips. Unsubscribe with one click anytime.</p></details>
+  </section>
+
+  <section class="band final">
+    <h2>Ready to make Saigon locals smile?</h2>
+    <a class="cta" href="#ss-form">Get the free PDF</a>
+  </section>
 </main>
 
 <footer><div class="wrap">© 2026 <a href="/">Saigon Speak</a> · From the story series <b>Mark in Saigon</b> on YouTube <a href="https://www.youtube.com/@saigonspeak">@saigonspeak</a>. Illustrations are AI-assisted; phrases are voiced and checked by a native Saigon speaker.</div></footer>
 
 <script>
 (function(){
-  var f=document.getElementById('ss-form');
+  var f=document.getElementById('ss-form'), btn=document.getElementById('ss-btn'), sent=false;
   function show(id,on){document.getElementById(id).classList.toggle('show',on)}
   f.addEventListener('submit',function(e){
+    if(sent) return; // fallback: normal submit
     var name=f.querySelector('#name').value.trim();
     var email=f.querySelector('#email').value.trim();
     var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    var ticked=f.querySelectorAll('input[name="tags[]"]:checked').length>0;
-    show('err-name',!name);show('err-email',!okEmail);show('err-why',!ticked);
-    if(!name||!okEmail||!ticked){e.preventDefault();
+    var ticked=f.querySelectorAll('input[name="tags[]"]:checked');
+    show('err-name',!name);show('err-email',!okEmail);show('err-why',!ticked.length);
+    e.preventDefault();
+    if(!name||!okEmail||!ticked.length){
       var first=!name?'#name':(!okEmail?'#email':'fieldset');
-      f.querySelector(first).scrollIntoView({behavior:'smooth',block:'center'});}
+      f.querySelector(first).scrollIntoView({behavior:'smooth',block:'center'});return;
+    }
+    btn.disabled=true;btn.textContent='Sending…';
+    var r=ticked[0].value;
+    fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'})
+      .then(function(){location.href='/free/thanks/?r='+encodeURIComponent(r);})
+      .catch(function(){sent=true;f.submit();});
   });
 })();
 </script>
