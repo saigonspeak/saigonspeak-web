@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check your inbox · Saigon Speak</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0E6B5C;--green-2:#08463C;--yellow:#F2B33D;--ink:#1d2b29;--muted:#5d6b69;--bg:#FBF7EF;--card:#fff;--line:#e8e0d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--green)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(var(--green),var(--green-2));color:#fff;text-align:center;padding:34px 0 38px}
+.check{font-size:44px;line-height:1}
+h1{font-weight:800;font-size:clamp(26px,5vw,38px);margin:10px 0 6px;line-height:1.2}
+header p{margin:6px auto 0;max-width:520px;opacity:.93}
+.reason{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;margin:16px auto 0;max-width:520px;font-size:15px;display:none}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:26px 0}
+.steps ol{margin:6px 0 0;padding-left:20px}
+h2{font-weight:800;color:var(--green);font-size:24px;margin:0 0 8px;line-height:1.25}
+.offer{background:var(--card);border:2px solid var(--yellow);border-radius:18px;padding:22px 20px;margin:26px 0}
+.badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.06em;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.offer ul{padding-left:20px;margin:10px 0}
+.offer li{margin:4px 0}
+.price{font-size:28px;font-weight:800;color:var(--green)}
+.cta{display:block;text-align:center;font-weight:800;font-size:17px;padding:14px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;margin-top:12px}
+.cta:hover{background:var(--green-2)}
+.cta.y{background:var(--yellow);color:var(--ink)}
+.soon{background:#eef6f3;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.skip{display:block;text-align:center;margin:10px 0 0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 30px}
+.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.cards b{display:block;color:var(--green)}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="check">✅</div>
+    <h1>Almost done! Check your inbox</h1>
+    <p>We just sent you an email from <b>Saigon Speak</b>. Tap the button inside to get your free PDF.</p>
+    <div class="reason" id="reason"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps">
+    <b>Can't find the email?</b>
+    <ol>
+      <li>Wait 1–2 minutes, then refresh your inbox.</li>
+      <li>Check the <b>Promotions</b> or <b>Spam</b> folder.</li>
+      <li>Move it to your main inbox so you don't miss the next tips.</li>
+    </ol>
+  </div>
+
+  <section class="offer">
+    <span class="badge">WHILE YOU WAIT</span>
+    <h2>Order food like a Saigon local – tonight</h2>
+    <p>The free guide gets people smiling. <b>Eat &amp; Shop like a Saigon Local</b> gets you through real life: street food stalls, coffee shops, supermarkets and markets.</p>
+    <ul>
+      <li>~40 phrases you'll actually use – and what the seller will say back</li>
+      <li>Listening practice for prices ("ba chục", "trăm hai"…) so you understand the first time</li>
+      <li>3 real conversations, each at slow, normal and real speed</li>
+      <li>Pocket card + phone wallpaper: "20 Saigon dishes to try", voiced by a native speaker</li>
+      <li>Tone tips for the words foreigners get wrong (phở, gà…)</li>
+    </ul>
+    <div id="offer-buy" style="display:none">
+      <div class="price" id="offer-price">$9</div>
+      <a class="cta y" id="offer-link" href="#">Get Eat &amp; Shop now</a>
+      <p class="skip">30-day money-back guarantee. Instant download.</p>
+    </div>
+    <div id="offer-soon" class="soon">🛒 <b>Launching soon.</b> You're on our list, so you'll be the first to hear – with a launch price for early readers.</div>
+  </section>
+
+  <section id="community">
+    <h2>Keep learning with us (free)</h2>
+    <div class="cards">
+      <a id="wa-card" href="#" style="display:none"><b>💬 WhatsApp channel</b>A Saigon phrase in your chat, 3 times a week.</a>
+      <a id="yt-card" href="#"><b>▶ Mark in Saigon</b>Watch the story series and learn one phrase at a time.</a>
+      <a href="https://www.instagram.com/saigonspeak" target="_blank" rel="noopener"><b>📸 Instagram & TikTok</b>@saigonspeak – short lessons in your feed.</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 <a href="/">Saigon Speak</a> · Questions? Just reply to our email.</div></footer>
+
+<script src="/assets/ss-config.js"></script>
+<script>
+(function(){
+  var S=window.SS||{}, R=window.SS_REASON||{};
+  var r=new URLSearchParams(location.search).get('r');
+  if(r&&R[r]){var el=document.getElementById('reason');el.textContent=R[r];el.style.display='block';}
+  if(S.offerUrl){
+    document.getElementById('offer-buy').style.display='block';
+    document.getElementById('offer-soon').style.display='none';
+    document.getElementById('offer-link').href=S.offerUrl;
+    if(S.offerPrice)document.getElementById('offer-price').textContent=S.offerPrice;
+  }
+  if(S.whatsappUrl){var w=document.getElementById('wa-card');w.href=S.whatsappUrl;w.target='_blank';w.style.display='block';}
+  var y=document.getElementById('yt-card');y.href=S.shorts||'https://www.youtube.com/@saigonspeak';y.target='_blank';
+})();
+</script>
+</body>
+</html>

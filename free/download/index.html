@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your free guide · Saigon Speak</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0E6B5C;--green-2:#08463C;--yellow:#F2B33D;--ink:#1d2b29;--muted:#5d6b69;--bg:#FBF7EF;--card:#fff;--line:#e8e0d0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:var(--green)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(var(--green),var(--green-2));color:#fff;text-align:center;padding:34px 0 40px}
+h1{font-weight:800;font-size:clamp(26px,5vw,38px);margin:0 0 8px;line-height:1.2}
+header img{width:180px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);margin:10px 0 16px}
+.cta{display:block;text-align:center;font-weight:800;font-size:17px;padding:14px;border-radius:10px;background:var(--yellow);color:var(--ink);text-decoration:none;max-width:420px;margin:0 auto}
+.cta.g{background:var(--green);color:#fff}
+h2{font-weight:800;color:var(--green);font-size:24px;margin:30px 0 8px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.tip ol{margin:6px 0 0;padding-left:20px}
+.next{display:grid;gap:12px;margin:12px 0}
+.next a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.next a.hl{border:2px solid var(--yellow)}
+.next b{display:block;color:var(--green);font-size:17px}
+.tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:11px;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Your free guide is ready 🎉</h1>
+    <img src="/assets/free-guide-cover.jpg" alt="10 Vietnamese Phrases Saigon Locals Love – cover"><br>
+    <a class="cta" id="pdf" href="/free/SaigonSpeak-10-Phrases-Free-Guide.pdf" download>⬇ Download the PDF</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>How to use it (5 minutes a day)</h2>
+  <div class="tip">
+    <ol>
+      <li>Pick <b>2 phrases a day</b>. Read the meaning and the situation.</li>
+      <li>Say each one out loud <b>3 times</b> – smile while you say it.</li>
+      <li>Use one phrase <b>for real today</b>: with your family, a seller or a Grab driver.</li>
+    </ol>
+  </div>
+
+  <h2>Your next step</h2>
+  <div class="next">
+    <a class="hl" id="offer" href="#"><b>🍜 Eat &amp; Shop like a Saigon Local <span class="tag" id="offer-tag">COMING SOON</span></b>~40 phrases for street food, coffee, supermarkets and markets – plus what the seller says back.</a>
+    <a id="wa" href="#" style="display:none"><b>💬 Join our WhatsApp channel</b>A Saigon phrase in your chat, 3 times a week. Free.</a>
+    <a id="yt" href="#"><b>▶ Watch Mark in Saigon</b>See these phrases in real family moments.</a>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 <a href="/">Saigon Speak</a> · Illustrations are AI-assisted; phrases are voiced by a native Saigon speaker.</div></footer>
+
+<script src="/assets/ss-config.js"></script>
+<script>
+(function(){
+  var S=window.SS||{};
+  if(S.pdfUrl)document.getElementById('pdf').href=S.pdfUrl;
+  var o=document.getElementById('offer');
+  if(S.offerUrl){o.href=S.offerUrl;o.target='_blank';document.getElementById('offer-tag').textContent=(S.offerPrice||'')+' · NEW';}
+  else{o.removeAttribute('href');o.style.cursor='default';}
+  if(S.whatsappUrl){var w=document.getElementById('wa');w.href=S.whatsappUrl;w.target='_blank';w.style.display='block';}
+  var y=document.getElementById('yt');y.href=S.latestEpisode||S.youtube;y.target='_blank';
+})();
+</script>
+</body>
+</html>
