@@ -22,9 +22,12 @@ header img{width:180px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);
 h2{font-weight:800;color:var(--green);font-size:24px;margin:30px 0 8px}
 .tip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .tip ol{margin:6px 0 0;padding-left:20px}
+.tip li{margin:4px 0}
 .next{display:grid;gap:12px;margin:12px 0}
 .next a{display:block;background:var(--card);border:2px solid var(--yellow);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
-.next a.hl{border:2px solid var(--yellow)}
+.next .l{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.next b{margin-bottom:4px}
+.small{margin:10px 0 0;color:var(--muted);font-size:14px}
 .next b{display:block;color:var(--green);font-size:17px}
 .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:11px;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center;margin-top:30px}
@@ -40,21 +43,30 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 </header>
 
 <main class="wrap">
-  <h2>How to use it (5 minutes a day)</h2>
+  <h2>How to use it</h2>
   <div class="tip">
     <ol>
-      <li>Pick <b>2 phrases a day</b>. Read the meaning and the situation.</li>
-      <li>Say each one out loud <b>3 times</b> – smile while you say it.</li>
-      <li>Use one phrase <b>for real today</b>: with your family, a seller or a Grab driver.</li>
+      <li><b>2 phrases a day</b></li>
+      <li><b>Say each one 3 times</b> – out loud</li>
+      <li><b>Use one for real</b> – today</li>
     </ol>
+    <p class="small">Just 5 minutes a day.</p>
   </div>
 
   <h2>Your next step</h2>
   <div class="next">
-    <a class="hl" id="offer-eat" href="#"><b>🍜 Eat &amp; Shop like a Saigon Local <span class="tag" id="tag-eat">COMING SOON</span></b>~40 phrases for street food, coffee, supermarkets and markets – plus what the seller says back.</a>
-    <a class="hl" id="offer-home" href="#"><b>🏠 Vietnamese at Home – 50 Everyday Phrases <span class="tag" id="tag-home">COMING SOON</span></b>Family phrases for meals, greetings and talking with your Vietnamese family.</a>
-    <a id="wa" href="#" style="display:none"><b>💬 Join our WhatsApp channel</b>A Saigon phrase in your chat, 3 times a week. Free.</a>
-    <a id="yt" href="#"><b>▶ Watch Mark in Saigon</b>See these phrases in real family moments.</a>
+    <a id="offer-eat" href="#"><b>🍜 Eat &amp; Shop like a Saigon Local <span class="tag" id="tag-eat">COMING SOON</span></b>
+      <span class="l">~40 phrases for food &amp; shopping</span>
+      <span class="l">Plus what the seller says back</span></a>
+    <a id="offer-home" href="#"><b>🏠 Vietnamese at Home <span class="tag" id="tag-home">COMING SOON</span></b>
+      <span class="l">50 everyday family phrases</span>
+      <span class="l">Meals, greetings, who's who</span></a>
+    <a id="wa" href="#" style="display:none"><b>💬 WhatsApp channel</b>
+      <span class="l">A Saigon phrase, 3 times a week</span>
+      <span class="l">Free</span></a>
+    <a id="yt" href="#"><b>▶ Watch Mark in Saigon</b>
+      <span class="l">Real family moments</span>
+      <span class="l">One phrase at a time</span></a>
   </div>
 </main>
 
