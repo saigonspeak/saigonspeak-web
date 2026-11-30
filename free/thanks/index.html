@@ -26,6 +26,7 @@ h2{font-weight:800;color:var(--green);font-size:24px;margin:0 0 8px;line-height:
 .badge{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.06em;border-radius:999px;padding:3px 12px;margin-bottom:10px}
 .offer ul{padding-left:20px;margin:10px 0}
 .offer li{margin:4px 0}
+#o-intro{font-weight:600;color:var(--muted);margin:0 0 4px}
 .price{font-size:28px;font-weight:800;color:var(--green)}
 .cta{display:block;text-align:center;font-weight:800;font-size:17px;padding:14px;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;margin-top:12px}
 .cta:hover{background:var(--green-2)}
@@ -34,7 +35,7 @@ h2{font-weight:800;color:var(--green);font-size:24px;margin:0 0 8px;line-height:
 .soon{background:#eef6f3;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
 .skip{display:block;text-align:center;margin:10px 0 0;color:var(--muted);font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 30px}
-.cards a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.cards a{display:block;background:var(--card);border:2px solid var(--yellow);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
 .cards b{display:block;color:var(--green)}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center}
 </style>
@@ -44,7 +45,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
   <div class="wrap">
     <div class="check">✅</div>
     <h1>Almost done! Check your inbox</h1>
-    <p>We just sent you an email from <b>Saigon Speak</b>. Tap the button inside to get your free PDF.</p>
+    <p>Your <b>free PDF</b> is in your email.<br>Tap the button inside.</p>
     <div class="reason" id="reason"></div>
   </div>
 </header>
@@ -53,9 +54,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
   <div class="steps">
     <b>Can't find the email?</b>
     <ol>
-      <li>Wait 1–2 minutes, then refresh your inbox.</li>
-      <li>Check the <b>Promotions</b> or <b>Spam</b> folder.</li>
-      <li>Move it to your main inbox so you don't miss the next tips.</li>
+      <li>Wait 1–2 minutes</li>
+      <li>Check <b>Promotions</b> or <b>Spam</b></li>
+      <li>Move it to your inbox</li>
     </ol>
   </div>
 
@@ -65,20 +66,20 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     <p id="o-intro"></p>
     <ul id="o-points"></ul>
     <div id="offer-buy" style="display:none">
-      <p class="welcome">🎁 <b>Welcome gift:</b> <span id="o-wprice"></span> instead of <s id="o-price"></s> with code <b id="o-code"></b> – valid for 72 hours after you sign up.</p>
+      <p class="welcome">🎁 <b>Welcome gift:</b> <span id="o-wprice"></span> <s id="o-price"></s><br>Code <b id="o-code"></b> · 72 hours</p>
       <a class="cta y" id="offer-link" href="#">Get it now</a>
       <p class="skip" id="o-bundle" style="display:none"></p>
       <p class="skip" id="o-policy"></p>
     </div>
-    <div id="offer-soon" class="soon">🛒 <b>Launching soon.</b> You're on our list, so you'll be the first to hear – with a welcome price for early readers.</div>
+    <div id="offer-soon" class="soon">🛒 <b>Launching soon</b><br>You'll hear first – with a welcome price.</div>
   </section>
 
   <section id="community">
-    <h2>Keep learning with us (free)</h2>
+    <h2>Keep learning – free</h2>
     <div class="cards">
-      <a id="wa-card" href="#" style="display:none"><b>💬 WhatsApp channel</b>A Saigon phrase in your chat, 3 times a week.</a>
-      <a id="yt-card" href="#"><b>▶ Mark in Saigon</b>Watch the story series and learn one phrase at a time.</a>
-      <a href="https://www.instagram.com/saigonspeak" target="_blank" rel="noopener"><b>📸 Instagram & TikTok</b>@saigonspeak – short lessons in your feed.</a>
+      <a id="wa-card" href="#" style="display:none"><b>💬 WhatsApp channel</b>A Saigon phrase, 3× a week</a>
+      <a id="yt-card" href="#"><b>▶ Mark in Saigon</b>One phrase at a time</a>
+      <a href="https://www.instagram.com/saigonspeak" target="_blank" rel="noopener"><b>📸 Instagram & TikTok</b>@saigonspeak</a>
     </div>
   </section>
 </main>
