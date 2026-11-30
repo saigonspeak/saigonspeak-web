@@ -10,81 +10,127 @@
 <meta property="og:image" content="https://saigonspeak.vn/assets/free-guide-cover.jpg">
 <link rel="icon" href="/assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#0E6B5C;--green-2:#08463C;--yellow:#F2B33D;--ink:#1d2b29;--muted:#5d6b69;--bg:#FBF7EF;--card:#fff;--line:#e8e0d0;--err:#c0392b}
+/* Mau thuong hieu Saigon Speak. Quy tac dung mau (hoc tu cach dung mau, khong chep bo cuc):
+   - Nen kem am, 2 tong xen ke theo tung khoi
+   - VANG chi dung cho nut hanh dong
+   - XANH cho tieu de, dau tick, nhan nho
+   - The: vien manh, bo tron, bong nhe */
+:root{--green:#0E6B5C;--green-2:#08463C;--yellow:#F2B33D;--yellow-2:#e3a22a;--ink:#1d2b29;--muted:#5d6b69;--bg:#FBF7EF;--bg2:#F3ECDF;--card:#fffdf8;--line:#e6ddcc;--err:#c0392b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
 a{color:var(--green)}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(var(--green),var(--green-2));color:#fff;text-align:center;padding:36px 0 44px}
-header .logo{width:64px;height:64px;border-radius:50%;border:3px solid var(--yellow)}
-.kicker{color:var(--yellow);font-weight:800;letter-spacing:.08em;font-size:13px;margin:12px 0 6px}
-h1{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0}
-h1 span{color:var(--yellow)}
-header p{opacity:.92;margin:12px auto 0;max-width:580px;font-size:17px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:40px 0}
-.cover{width:100%;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-h2{font-family:Inter,sans-serif;font-weight:800;color:var(--green);font-size:26px;margin:0 0 10px}
-ul.inside{margin:0 0 20px;padding-left:20px}
-ul.inside li{margin:4px 0}
-form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.2}
+h2{font-size:clamp(24px,3.6vw,32px);color:var(--green);margin:0 0 14px}
+.btn{display:inline-block;text-align:center;font-weight:700;font-size:17px;padding:14px 26px;border-radius:12px;background:var(--yellow);color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(227,162,42,.35)}
+.btn:hover{background:var(--yellow-2)}
+.lines{list-style:none;padding:0;margin:0}
+.lines li{padding:7px 0 7px 28px;position:relative;border-bottom:1px dashed var(--line)}
+.lines li:last-child{border-bottom:0}
+.lines li:before{content:"✓";position:absolute;left:4px;top:7px;color:var(--green);font-weight:800}
+/* top */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:Poppins,sans-serif;font-weight:700;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:50%;border:2px solid var(--yellow)}
+.top a.yt-link{font-weight:600;font-size:15px;text-decoration:none}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-2) 100%);color:#fff;padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:start}
+.kicker{color:var(--yellow);font-weight:700;font-size:13px;letter-spacing:.08em;margin:6px 0 10px}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:800;margin:0 0 14px}
+.hero h1 span{color:var(--yellow)}
+.hero .sub{font-size:17px;opacity:.92;margin:0 0 18px}
+.hero .lines li{border-bottom:1px dashed rgba(255,255,255,.18)}
+.hero .lines li:before{color:var(--yellow)}
+.hero .cover{display:block;width:170px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.3);margin:22px 0 0}
+form{background:var(--card);color:var(--ink);border:3px solid var(--yellow);border-radius:18px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.25);scroll-margin-top:16px}
+form h2{margin:0}
+.fs{color:var(--muted);font-size:14px;margin:2px 0 14px}
 label.f{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
 .req{color:var(--err)}
 input[type=text],input[type=email]{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #d9d1c2;border-radius:10px;background:#fff;margin-bottom:14px}
 input:focus{outline:2px solid var(--yellow);border-color:var(--green)}
 fieldset{border:0;padding:0;margin:4px 0 14px}
 legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid #e4dccd;border-radius:10px;margin:6px 0;cursor:pointer;background:#fffdf8}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid #e4dccd;border-radius:10px;margin:6px 0;cursor:pointer;background:#fff}
 .opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--green);flex:none}
 .opt:has(input:checked){border-color:var(--green);background:#eef6f3}
 .hint{font-weight:400;color:var(--muted);font-size:13px}
 .error{display:none;color:var(--err);font-size:14px;margin:-4px 0 10px}
 .error.show{display:block}
-button,.cta{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--green);color:#fff;cursor:pointer;text-decoration:none}
-button:hover,.cta:hover{background:var(--green-2)}
+form button{display:block;width:100%;font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:12px;background:var(--yellow);color:var(--ink);cursor:pointer}
+form button:hover{background:var(--yellow-2)}
 button[disabled]{opacity:.7;cursor:wait}
 .disc{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0}
-section.band{padding:40px 0;border-top:1px solid var(--line)}
-.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
-.pains div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.pains b{display:block;margin-bottom:4px}
-.voice{background:#eef6f3;border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center}
+section{padding:48px 0}
+section.alt{background:var(--bg2)}
+/* story */
+.story{display:grid;grid-template-columns:280px 1fr;gap:34px;align-items:center}
+.yt{position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.15)}
+.yt img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
+.yt .play{position:absolute;right:12px;top:12px;width:54px;height:54px;border-radius:50%;background:var(--yellow);color:var(--ink);font-size:24px;display:flex;align-items:center;justify-content:center}
+.yt iframe{width:100%;aspect-ratio:9/16;border:0;display:block}
+.quote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:14px 16px;margin:16px 0 0}
+.quote b{display:block;font-family:Poppins,sans-serif;font-size:22px;color:var(--green)}
+.quote span{color:var(--muted);font-size:15px}
+/* who */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.who div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.who b{display:block;font-size:17px;margin-bottom:2px}
+.who span{color:var(--muted)}
+/* voice */
+.voice{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .voice .ic{font-size:34px}
+/* next */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.pack h3{margin:0;color:var(--green);font-size:19px}
+.pack .meta{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.soon{display:inline-block;background:#eef6f3;color:var(--green);font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
 summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
 .final{text-align:center}
-.final .cta{max-width:420px;margin:14px auto 0}
 footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;text-align:center}
-@media (max-width:760px){.grid{grid-template-columns:1fr;gap:24px;padding:20px 0}.grid>form{order:-1}.grid .cover{max-width:300px;margin:0 auto;display:block}}
+@media (max-width:760px){
+ .hero .wrap,.story{grid-template-columns:1fr;gap:24px}
+ .hero{padding:28px 0 36px}
+ .hero .cover{display:none}
+ .story .yt{max-width:260px;margin:0 auto}
+}
+.band{background:linear-gradient(160deg,var(--green),var(--green-2));color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.band h2{color:#fff;margin:0 0 6px}
+.band .lines li{border-bottom:1px dashed rgba(255,255,255,.18)}
+.band .lines li:before{color:var(--yellow)}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a href="/"><img class="logo" src="/assets/logo.jpg" alt="Saigon Speak logo"></a>
-    <div class="kicker">SAIGON SPEAK · FREE GUIDE</div>
+<div class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.jpg" alt="Saigon Speak logo">Saigon Speak</a>
+  <a class="yt-link" href="https://www.youtube.com/@saigonspeak" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">FREE PDF · FROM MARK IN SAIGON</div>
     <h1>10 Vietnamese Phrases <span>Saigon Locals Love</span></h1>
-    <p>Say these and watch Saigon locals smile. A free printable PDF for anyone living in Vietnam or with a Vietnamese family.</p>
+    <p class="sub">Say them.<br>Watch Saigon smile.</p>
+    <ul class="lines">
+      <li>10 real phrases</li>
+      <li>What each one means</li>
+      <li>When to use it – and with whom</li>
+      <li>One more example each</li>
+      <li>Who's who: má, cô, dì, chú, con</li>
+      <li>Practice page + answers</li>
+    </ul>
+    <img class="cover" src="/assets/free-guide-cover.jpg" alt="Cover of the free guide">
   </div>
-</header>
-
-<main class="wrap">
-  <div class="grid">
-    <div>
-      <img class="cover" src="/assets/free-guide-cover.jpg" alt="Cover of the free guide: 10 Vietnamese Phrases Saigon Locals Love">
-      <h2 style="margin-top:22px">What's inside</h2>
-      <ul class="inside">
-        <li>10 real phrases Saigon families use every day</li>
-        <li>What each one means and when to use it</li>
-        <li>One extra example for every phrase</li>
-        <li>Who's who: má, cô, dì, chú, con, dạ</li>
-        <li>A quick practice page with answers</li>
-      </ul>
-    </div>
-
     <form id="ss-form" action="https://app.kit.com/forms/10245906/subscriptions" method="post" novalidate>
       <h2>Get your free PDF</h2>
+      <p class="fs">Takes 30 seconds</p>
       <label class="f" for="name">Your name <span class="req">*</span></label>
       <input id="name" type="text" name="fields[first_name]" placeholder="Your name" autocomplete="name" required>
       <div class="error" id="err-name">Please enter your name.</div>
@@ -106,41 +152,63 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
       <button type="submit" id="ss-btn">Send me the free guide</button>
       <p class="disc">Check your inbox and tap the button in our email to get the PDF.<br>You'll also get occasional Vietnamese tips from Saigon Speak. Unsubscribe anytime.</p>
     </form>
+</div></header>
+
+<section><div class="wrap story">
+  <button class="yt" data-id="jFbzr6vZnG8" aria-label="Play Mark in Saigon episode 1"><img src="/assets/covers/m01.jpg" alt="Mark in Saigon #1" loading="lazy"><span class="play">▶</span></button>
+  <div>
+    <h2>Every phrase comes from a story</h2>
+    <ul class="lines">
+      <li>Mark lives in Saigon</li>
+      <li>Locals think he can't understand</li>
+      <li>One phrase changes everything</li>
+    </ul>
+    <div class="quote"><b>"Dạ, con hiểu hết á cô!"</b><span>Yes auntie, I understand everything.<br>Phrase 1 in your free PDF.</span></div>
   </div>
+</div></section>
 
-  <section class="band">
-    <h2>This guide is for you if…</h2>
-    <div class="pains">
-      <div><b>You live in Saigon</b>…but still point at the menu and smile.</div>
-      <div><b>You have Vietnamese in-laws</b>…and want to say more than "xin chào" at family dinners.</div>
-      <div><b>Your tones get you lost</b>…you say a word and people look confused.</div>
-      <div><b>Apps teach "textbook" Vietnamese</b>…but everyone around you speaks with a Southern accent.</div>
-    </div>
-    <a class="cta" href="#ss-form" style="max-width:420px;margin:22px auto 0">Yes, send me the 10 phrases</a>
-  </section>
+<section class="alt"><div class="wrap">
+  <h2>This guide is for you if…</h2>
+  <div class="who">
+    <div><b>You live in Saigon</b><span>…but still point at the menu</span></div>
+    <div><b>You have Vietnamese in-laws</b><span>…and want more than "xin chào"</span></div>
+    <div><b>Tones get you lost</b><span>…and people look confused</span></div>
+    <div><b>Apps sound "textbook"</b><span>…but Saigon speaks Southern</span></div>
+  </div>
+</div></section>
 
-  <section class="band">
-    <div class="voice">
-      <div class="ic">🎙️</div>
-      <div><b>Real Saigon voice, not a robot.</b><br>Every phrase is checked and voiced by a native Saigon speaker, the same voice you hear in our story series <i>Mark in Saigon</i>.</div>
-    </div>
-  </section>
+<section class="midcta"><div class="wrap">
+  <div class="band">
+    <div><h2>Free PDF: 10 phrases Saigon locals love</h2><ul class="lines"><li>Meaning + when to use it</li><li>Free – just your email</li></ul></div>
+    <a class="btn" href="#ss-form">Get the free PDF</a>
+  </div>
+</div></section>
 
-  <section class="band">
-    <h2>Questions</h2>
-    <details><summary>Is it really free?</summary><p>Yes. Enter your email and we send you the PDF. No payment, no card.</p></details>
-    <details><summary>I'm a total beginner. Is this for me?</summary><p>Yes. Each phrase has the meaning in English, when to use it and one more example.</p></details>
-    <details><summary>Northern or Southern Vietnamese?</summary><p>Southern (Saigon) Vietnamese, the way people in Ho Chi Minh City really speak. We note it when the North says it differently.</p></details>
-    <details><summary>Will you spam me?</summary><p>No. You'll get the guide and occasional short Vietnamese tips. Unsubscribe with one click anytime.</p></details>
-  </section>
+<section><div class="wrap">
+  <div class="voice"><div class="ic">🎙️</div><div><b>Real Saigon voice.</b><br>Not a robot.<br>Checked by a native Saigon speaker.</div></div>
+</div></section>
 
-  <section class="band final">
-    <h2>Ready to make Saigon locals smile?</h2>
-    <a class="cta" href="#ss-form">Get the free PDF</a>
-  </section>
-</main>
+<section class="alt"><div class="wrap">
+  <h2>After the free guide</h2>
+  <div class="next">
+    <div class="pack"><h3>🍜 Eat &amp; Shop <span class="soon">Coming soon</span></h3><div class="meta">$9 · one-time</div>
+      <ul class="lines"><li>30+ real situations</li><li>What the seller says back</li><li>Real Saigon voice (MP3)</li><li>Prices by ear</li><li>Pocket card: 20 dishes</li></ul></div>
+    <div class="pack"><h3>🏠 Vietnamese at Home <span class="soon">Coming soon</span></h3><div class="meta">$19 · one-time</div>
+      <ul class="lines"><li>50 family situations</li><li>7-day plan</li><li>What your family says back</li><li>Real Saigon voice (MP3)</li><li>Flashcards + quiz</li></ul></div>
+  </div>
+  <p style="color:var(--muted);margin:14px 0 0">Free guide readers hear first<br>– with a welcome price.</p>
+</div></section>
 
-<footer><div class="wrap">© 2026 <a href="/">Saigon Speak</a> · From the story series <b>Mark in Saigon</b> on YouTube <a href="https://www.youtube.com/@saigonspeak">@saigonspeak</a>. Illustrations are AI-assisted; phrases are voiced and checked by a native Saigon speaker.</div></footer>
+<section><div class="wrap" style="max-width:760px">
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes.<br>Email only. No card.</p></details>
+  <details><summary>I'm a total beginner. OK?</summary><p>Yes.<br>English meaning + when to use it.</p></details>
+  <details><summary>Northern or Southern?</summary><p>Southern – how Saigon really speaks.<br>We note when the North differs.</p></details>
+  <details><summary>Will you spam me?</summary><p>No.<br>Short tips only. Unsubscribe anytime.</p></details>
+  <div class="final" style="margin-top:24px"><a class="btn" href="#ss-form">Get the free PDF</a></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 <a href="/">Saigon Speak</a> · Story series <b>Mark in Saigon</b> on <a href="https://www.youtube.com/@saigonspeak">YouTube</a><br>Illustrations AI-assisted · voice by a native Saigon speaker</div></footer>
 
 <script>
 (function(){
@@ -164,6 +232,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
       .then(function(){location.href='/free/thanks/?r='+encodeURIComponent(r);})
       .catch(function(){sent=true;f.submit();});
   });
+  document.querySelectorAll('.yt').forEach(function(b){b.addEventListener('click',function(){
+    b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Mark in Saigon"></iframe>';},{once:true});});
 })();
 </script>
 </body>
