@@ -12,10 +12,13 @@ window.SS = {
       points: [
         "~40 real phrases",
         "What the seller says back",
+        "Real Saigon voice (MP3)",
         "Prices by ear: \"ba chục\", \"trăm hai\"",
         "3 dialogues · 3 speeds",
         "Pocket card: 20 dishes to try",
-        "Tone tips: phở, gà"
+        "Phone wallpaper",
+        "Tone tips: phở, gà",
+        "Free updates"
       ],
       button: "Get Eat & Shop"
     },
@@ -26,11 +29,15 @@ window.SS = {
       title: "Vietnamese at Home",
       intro: "Talk with your Vietnamese family",
       points: [
-        "50 family phrases · 7-day plan",
+        "50 family phrases",
+        "7-day plan",
         "What your family says back",
         "Who's who: má, ba, cô, chú",
         "Real Saigon voice (MP3)",
-        "Flashcards + short quiz"
+        "Printable flashcards",
+        "Short quiz + answers",
+        "Bonus: family cheat card",
+        "Free updates"
       ],
       button: "Get Vietnamese at Home"
     }
