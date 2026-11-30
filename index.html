@@ -119,6 +119,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 .pod{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
 .pcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--yellow);border-radius:16px;padding:22px}
 .pcard .d{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em}
+.say{display:grid;grid-template-columns:52px 1fr;gap:0 10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.say .who{grid-row:span 2;font-size:12px;font-weight:700;color:var(--muted);padding-top:4px}
+.say b{font-family:Poppins,sans-serif;font-size:19px;color:var(--ink)}
+.say i{color:var(--muted);font-size:14px}
+.say.you b{color:var(--green);font-size:22px}
+.say.you .who{color:var(--green)}
 .pcard .vi{font-family:Poppins,sans-serif;font-size:30px;font-weight:700;color:var(--green);margin:6px 0 0}
 .pcard .en{color:var(--muted);margin:0 0 10px}
 .comm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -144,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
 <div class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/assets/logo.jpg" alt="Saigon Speak logo">Saigon Speak</a>
   <nav class="nav">
-    <a href="#episodes">Episodes</a><a href="#lessons">Lessons</a><a href="#phrases">Phrases</a><a href="#shop">Shop</a><a class="cta" href="#ss-form">Free PDF</a>
+    <a href="#episodes">Episodes</a><a href="#lessons">Lessons</a><a href="#situations">Situations</a><a href="#shop">Shop</a><a class="cta" href="#ss-form">Free PDF</a>
   </nav>
 </div></div>
 
@@ -207,21 +213,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
   </div>
 </div></section>
 
-<section id="phrases"><div class="wrap pod">
+<section id="situations"><div class="wrap pod">
   <div>
-    <h2>Phrase of the day</h2>
+    <h2>Situation of the day</h2>
     <ul class="lines">
       <li>One real Saigon moment</li>
-      <li>What to say – and what you'll hear</li>
+      <li>What they say</li>
+      <li>What you say back</li>
       <li>Say it once – out loud</li>
     </ul>
   </div>
   <div class="pcard">
     <div class="d">TODAY · FAMILY DINNER</div>
-    <p class="en" style="margin:6px 0 0">Má serves you thịt kho. You say:</p>
-    <div class="vi">Thịt kho ngon quá!</div>
-    <p class="en">"This braised pork is so good!"</p>
-    <ul class="lines"><li>Works for any food you love</li><li>At a café: "Cà phê ngon quá!"</li></ul>
+    <p class="en" style="margin:6px 0 12px">Má puts thịt kho in your bowl.</p>
+    <div class="say"><span class="who">Má</span><b>Ăn thử thịt kho đi con.</b><i>Try the braised pork, dear.</i></div>
+    <div class="say you"><span class="who">You</span><b>Dạ, thịt kho ngon quá!</b><i>Yes – it's so good!</i></div>
+    <div class="say"><span class="who">Má</span><b>Ngon thì ăn nhiều vô!</b><i>Then eat more!</i></div>
+    <ul class="lines" style="margin-top:10px"><li>"Dạ" = polite yes to older people</li><li>At a café: "Cà phê ngon quá!"</li></ul>
   </div>
 </div></section>
 
