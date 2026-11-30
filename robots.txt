@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /free/thanks/
+Disallow: /free/download/
+Disallow: /media/
+
+Sitemap: https://saigonspeak.vn/sitemap.xml
