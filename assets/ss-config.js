@@ -10,7 +10,7 @@ window.SS = {
       title: "Eat & Shop like a Saigon Local",
       intro: "Street food · coffee · markets",
       points: [
-        "~40 real phrases",
+        "30+ real situations",
         "What the seller says back",
         "Real Saigon voice (MP3)",
         "Prices by ear: \"ba chục\", \"trăm hai\"",
@@ -29,7 +29,7 @@ window.SS = {
       title: "Vietnamese at Home",
       intro: "Talk with your Vietnamese family",
       points: [
-        "50 family phrases",
+        "50 family situations",
         "7-day plan",
         "What your family says back",
         "Who's who: má, ba, cô, chú",
