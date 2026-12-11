@@ -4,21 +4,20 @@
 window.SS = {
   offers: {
     eat: {
-      url: "",                 // link Payhip goi Eat & Shop (dien khi mo ban)
-      price: "$9", welcomePrice: "$7", code: "WELCOME",
+      url: "https://payhip.com/b/7x6EK",  // link Payhip goi Eat & Shop (chi dua len web khi chi cho mo ban)
+      price: "$9", welcomePrice: "$7", code: "EATSHOP7", // ma het han 30/01/2027 (chi chot 11/12/2026)
       badge: "PAID PACK",
       title: "Eat & Shop like a Saigon Local",
       intro: "Street food · coffee · markets",
       points: [
-        "30+ real situations",
-        "What the seller says back",
-        "Real Saigon voice (MP3)",
-        "Prices by ear: \"ba chục\", \"trăm hai\"",
-        "3 dialogues · 3 speeds",
+        "9 easy steps, simple to harder",
+        "What the staff says back",
+        "Real Saigon voice (MP3) for every line",
+        "Prices by ear: \"năm chục\", \"trăm hai\"",
+        "3 conversations · 3 speeds",
         "Pocket card: 20 dishes to try",
-        "Phone wallpaper",
         "Tone tips: phở, gà",
-        "Free updates"
+        "Quizzes with answers"
       ],
       button: "Get Eat & Shop"
     },
