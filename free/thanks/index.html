@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
     <p id="o-intro"></p>
     <ul id="o-points"></ul>
     <div id="offer-buy" style="display:none">
-      <p class="welcome">🎁 <b>Welcome gift:</b> <span id="o-wprice"></span> <s id="o-price"></s><br>Code <b id="o-code"></b> · 72 hours</p>
+      <p class="welcome">🎁 <b>Welcome gift:</b> <span id="o-wprice"></span> <s id="o-price"></s><br>Code <b id="o-code"></b> · <span id="o-expiry">72 hours</span></p>
       <a class="cta y" id="offer-link" href="#">Get it now</a>
       <p class="skip" id="o-bundle" style="display:none"></p>
       <p class="skip" id="o-policy"></p>
@@ -106,6 +106,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);f
       document.getElementById('o-wprice').textContent=O.welcomePrice;
       document.getElementById('o-price').textContent=O.price;
       document.getElementById('o-code').textContent=O.code;
+      if(O.expiry)document.getElementById('o-expiry').textContent=O.expiry;
       document.getElementById('o-policy').textContent=S.policy||'';
       if(S.bundle&&S.bundle.url){var b=document.getElementById('o-bundle');b.innerHTML='<a href="'+S.bundle.url+'">'+S.bundle.text+'</a>';b.style.display='block';}
     }

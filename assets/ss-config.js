@@ -5,7 +5,7 @@ window.SS = {
   offers: {
     eat: {
       url: "https://payhip.com/b/7x6EK",  // link Payhip goi Eat & Shop (chi dua len web khi chi cho mo ban)
-      price: "$9", welcomePrice: "$7", code: "EATSHOP7", // ma het han 30/01/2027 (chi chot 11/12/2026)
+      price: "$9", welcomePrice: "$7", code: "EATSHOP", expiry: "until Jan 30, 2027", // cho chi xac nhan ma tren Payhip
       badge: "PAID PACK",
       title: "Eat & Shop like a Saigon Local",
       intro: "Street food · coffee · markets",
